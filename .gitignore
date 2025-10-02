@@ -1,0 +1,41 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Env / Secrets
+.env
+.env.*
+.python-version
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+
+# Static / Media outputs (collected or user-uploaded)
+staticfiles/
+media/
+
+# Test / Coverage / Type check
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Logs
+*.log
+
+# Local overrides
+settings.local.py

@@ -11,9 +11,14 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 # プロジェクト内のパスを以下のように構築します: BASE_DIR / 'サブディレクトリ'。
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# .envファイルを読み込み
+load_dotenv(BASE_DIR / '.env')
 
 
 # 開発のための簡易設定 - 本番環境には適していません
@@ -123,3 +128,12 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# メール設定
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'  # Gmailを使用する場合
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')  # 環境変数から取得
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')  # 環境変数から取得
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL')  # 環境変数から取得

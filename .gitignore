@@ -15,7 +15,7 @@ ENV/
 
 # Env / Secrets
 .env
-.env.*
+.env
 .python-version
 
 # Django

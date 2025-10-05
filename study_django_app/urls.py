@@ -17,8 +17,13 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
+from django.shortcuts import redirect
+
+def redirect_to_hello(request):
+    return redirect('/hello/')
 
 urlpatterns = [
+    path("", redirect_to_hello),  # ルートURLを/hello/にリダイレクト
     path("admin/", admin.site.urls),
     path("hello/", include("hello.urls")) # helloアプリのURLをプロジェクトに登録
 ]

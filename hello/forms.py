@@ -29,7 +29,8 @@ class HelloForm(forms.Form):
     event_start = forms.DateTimeField(
         label='イベント開始日時',
         widget=forms.DateTimeInput(attrs={'type': 'datetime-local', 'class': 'form-control'}),
-        required=False
+        required=False,
+        help_text='有効な日付と時刻を入力してください（例: 2025-10-05 20:00）'
     )
 
 class SessionForm(forms.Form):
